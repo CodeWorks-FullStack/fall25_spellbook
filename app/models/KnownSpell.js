@@ -27,7 +27,16 @@ export class KnownSpell extends ListSpell {
 
   get CheckboxElement() {
     // The terinary way
-    // return `<input type="checkbox" ${this.prepared ? 'checked' : ''} onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', ${!this.prepared})" />`
+    // return `<input type="checkbox" 
+    // ${this.prepared
+    //     ? 'checked'
+    //     : ''} 
+    //   onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', ${!this.prepared})" />`
+
+    // A more readable terinary
+    // return this.prepared 
+    //   ? `<input type="checkbox" checked  onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', false)">`
+    //   : `<input type="checkbox"  onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', true)">`
 
     // long hand
     if (this.prepared) {
