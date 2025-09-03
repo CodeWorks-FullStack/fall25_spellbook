@@ -3,6 +3,15 @@ import { KnownSpell } from "../models/KnownSpell.js"
 import { api } from "../utils/Axios.js"
 
 class KnownSpellsService {
+  async learnSpell() {
+    const response = await api.post('api/spells', AppState.activeSpell)
+
+    console.log('created spell', response.data)
+    //                         vvvvvv Converts the POJO into the actual class object
+    AppState.knownSpells.push(new KnownSpell(response.data))
+    console.log(AppState)
+
+  }
 
   /**
    * sets the prepared status for a single spell
@@ -53,7 +62,7 @@ class KnownSpellsService {
     const response = await api.get('api/spells')
     console.log('📩 ????', response.data)
 
-    AppState.knownSpells = response.data.map(s => new KnownSpell(s))
+    AppState.knownSpells = response.data.map(pojo => new KnownSpell(pojo))
 
 
   }

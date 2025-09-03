@@ -10,6 +10,8 @@ export class ListSpell {
       <button 
         class="btn btn-dark w-100" 
         type="button"
+        onclick="app.activeSpellController.setActiveSpell('${this.index}')"
+
       >${this.name}</button>
     </div>`
   }

@@ -21,6 +21,16 @@ export class KnownSpellsController {
   }
 
 
+  async learnSpell() {
+    try {
+      await knownSpellsService.learnSpell()
+    } catch (error) {
+      Pop.error(error)
+    }
+  }
+
+
+
   drawKnownSpells() {
 
     let template = ''
@@ -28,6 +38,15 @@ export class KnownSpellsController {
     AppState.knownSpells.forEach(spell => template += spell.KnownSpellTemplate)
 
     setHTML('known-spells', template)
+
+    const preparedSpells = AppState.knownSpells.filter(s => s.prepared)
+
+    setHTML('known-spells-count', `
+      ${preparedSpells.length} Prepared - Total Known ${AppState.knownSpells.length} 
+      
+    `)
+
+
   }
 
 
@@ -39,7 +58,7 @@ export class KnownSpellsController {
     }
   }
 
-  
+
 
   async setPrepareSpellStatus(spellId, status) {
     try {

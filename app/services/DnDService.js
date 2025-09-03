@@ -1,4 +1,5 @@
 import { AppState } from "../AppState.js"
+import { ActiveSpell } from "../models/ActiveSpell.js"
 import { ListSpell } from "../models/ListSpell.js"
 import { api } from "../utils/Axios.js"
 
@@ -11,9 +12,21 @@ export const dndApi = axios.create({
 
 
 export class DnDService {
+  async getActiveSpell(spellIndex) {
+    const response = await dndApi.get(`spells/${spellIndex}`)
+    // Would you just look at it... 📩 
+    console.log('Active Spell?', response.data)
+
+    // When dealing with one object as a response
+    AppState.activeSpell = new ActiveSpell(response.data)
 
 
-  async getSpells(){
+
+
+  }
+
+
+  async getSpells() {
     const response = await dndApi.get('spells')
     // console.log('📩 what is the response envelop', response.data)
 

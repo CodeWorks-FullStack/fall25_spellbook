@@ -15,6 +15,11 @@ class ObservableAppState extends EventEmitter {
   listSpells = []
   /**@type {import('./models/KnownSpell.js').KnownSpell[]} */
   knownSpells = []
+
+  /**@type {import('./models/ActiveSpell.js').ActiveSpell | null} */
+  activeSpell = null
+
+
 }
 
 export const AppState = createObservableProxy(new ObservableAppState())
