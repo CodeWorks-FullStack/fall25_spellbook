@@ -13,4 +13,38 @@ export class KnownSpell extends ListSpell {
     this.prepared = data.prepared;
   }
 
+
+
+  get KnownSpellTemplate() {
+    return `<div class="d-flex align-items-center gap-2">
+      ${this.CheckboxElement}
+      ${this.ListTemplate}
+      ${this.deleteButton}
+    </div>`
+  }
+
+
+
+  get CheckboxElement() {
+    // The terinary way
+    // return `<input type="checkbox" ${this.prepared ? 'checked' : ''} onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', ${!this.prepared})" />`
+
+    // long hand
+    if (this.prepared) {
+      return `<input type="checkbox" checked  onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', false)">`
+    }
+    return `<input type="checkbox" onchange="app.knownSpellsController.setPrepareSpellStatus('${this.id}', true)">`
+  }
+
+  get deleteButton() {
+    return `
+    <button onclick="app.knownSpellsController.deleteSpell('${this.id}')" class="btn btn-outline-danger btn-sm" title="remove spell">
+        <i class="mdi mdi-delete"></i> 
+    </button>
+    `
+  }
+
+
+
+
 }
